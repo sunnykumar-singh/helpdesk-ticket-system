@@ -1,0 +1,58 @@
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        TicketDAO dao = new TicketDAO();
+
+        while (true) {
+            System.out.println("\n--- Helpdesk System ---");
+            System.out.println("1. Create Ticket");
+            System.out.println("2. View Tickets");
+            System.out.println("3. Update Ticket Status");
+            System.out.println("4. Exit");
+
+            int choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter Title: ");
+                    String title = sc.nextLine();
+
+                    System.out.print("Enter Description: ");
+                    String desc = sc.nextLine();
+
+                    Ticket t = new Ticket(title, desc);
+                    dao.createTicket(t);
+                    break;
+
+                case 2:
+                    List<String> tickets = dao.getTickets();
+                    for (String s : tickets) {
+                        System.out.println(s);
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter Ticket ID: ");
+                    int id = Integer.parseInt(sc.nextLine());
+
+                    System.out.print("Enter New Status: ");
+                    String status = sc.nextLine();
+
+                    dao.updateStatus(id, status);
+                    break;
+
+                case 4:
+                    System.exit(0);
+
+                default:
+                    System.out.println("Invalid Choice");
+            }
+        }
+    }
+}
