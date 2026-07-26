@@ -36,9 +36,10 @@ public class Main {
                     break;
 
                 case 2:
-                    List<String> tickets = dao.getTickets();
-                    for (String s : tickets) {
-                        System.out.println(s);
+                    List<Ticket> tickets = dao.getTickets();
+
+                    for (Ticket ticket : tickets) {
+                        System.out.println(ticket);
                     }
                     break;
 
