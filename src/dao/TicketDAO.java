@@ -26,8 +26,8 @@ public class TicketDAO {
         }
     }
 
-    public List<String> getTickets() {
-        List<String> list = new ArrayList<>();
+    public List<Ticket> getTickets() {
+        List<Ticket> tickets = new ArrayList<>();
         try {
             Connection conn = DBConnection.getConnection();
             String query = "SELECT * FROM tickets";
@@ -35,11 +35,14 @@ public class TicketDAO {
             ResultSet rs = st.executeQuery(query);
 
             while (rs.next()) {
-                list.add(
-                    rs.getInt("id") + " | " +
-                    rs.getString("title") + " | " +
-                    rs.getString("status")
+                Ticket ticket = new Ticket(
+                        rs.getInt("id"),
+                        rs.getString("title"),
+                        rs.getString("description"),
+                        rs.getString("status")
                 );
+
+                tickets.add(ticket);
             }
 
             rs.close();
@@ -48,7 +51,7 @@ public class TicketDAO {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return list;
+        return tickets;
     }
 
     public void updateStatus(int id, String status) {
