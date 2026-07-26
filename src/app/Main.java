@@ -1,3 +1,5 @@
+package app;
+
 import java.util.List;
 import java.util.Scanner;
 
@@ -10,9 +12,9 @@ public class Main {
 
         while (true) {
             System.out.println("\n--- Helpdesk System ---");
-            System.out.println("1. Create Ticket");
+            System.out.println("1. Create model.Ticket");
             System.out.println("2. View Tickets");
-            System.out.println("3. Update Ticket Status");
+            System.out.println("3. Update model.Ticket Status");
             System.out.println("4. Exit");
 
             int choice = Integer.parseInt(sc.nextLine());
@@ -38,7 +40,7 @@ public class Main {
                     break;
 
                 case 3:
-                    System.out.print("Enter Ticket ID: ");
+                    System.out.print("Enter model.Ticket ID: ");
                     int id = Integer.parseInt(sc.nextLine());
 
                     System.out.print("Enter New Status: ");

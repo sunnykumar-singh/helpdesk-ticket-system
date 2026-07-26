@@ -1,3 +1,8 @@
+package dao;
+
+import database.DBConnection;
+import model.Ticket;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +20,7 @@ public class TicketDAO {
             ps.executeUpdate();
             ps.close();
             conn.close();
-            System.out.println("Ticket Created!");
+            System.out.println("model.Ticket Created!");
         } catch (Exception e) {
             e.printStackTrace();
         }

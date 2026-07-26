@@ -1,6 +1,6 @@
-# 🎫 Helpdesk Ticket Management System
+# 🎫 Helpdesk model.Ticket Management System
 
-A simple **Java + MySQL based Helpdesk Ticket System** that simulates real-world **Application Functional Support workflows** such as incident tracking, issue resolution, and ticket lifecycle management.
+A simple **Java + MySQL based Helpdesk model.Ticket System** that simulates real-world **Application Functional Support workflows** such as incident tracking, issue resolution, and ticket lifecycle management.
 
 ---
 
@@ -20,7 +20,7 @@ This project is designed to demonstrate:
 
 * Incident Management
 * User Query Handling
-* Ticket Lifecycle Tracking
+* model.Ticket Lifecycle Tracking
 * Basic Database Operations (CRUD)
 * Functional Support Workflow
 
@@ -40,10 +40,10 @@ This project is designed to demonstrate:
 helpdesk-ticket-system/
 │
 ├── src/
-│   ├── DBConnection.java
-│   ├── Ticket.java
-│   ├── TicketDAO.java
-│   └── Main.java
+│   ├── database.DBConnection.java
+│   ├── model.Ticket.java
+│   ├── dao.TicketDAO.java
+│   └── app.Main.java
 │
 ├── database/
 │   └── schema.sql
@@ -78,7 +78,7 @@ database/schema.sql
 
 ### 3️⃣ Configure Database Connection
 
-Edit `DBConnection.java`:
+Edit `database.DBConnection.java`:
 
 ```java
 conn = DriverManager.getConnection(
@@ -109,7 +109,7 @@ Download MySQL Connector J and add it to your project:
 Run:
 
 ```
-Main.java
+app.Main.java
 ```
 
 ---
@@ -118,15 +118,15 @@ Main.java
 
 ```
 --- Helpdesk System ---
-1. Create Ticket
+1. Create model.Ticket
 2. View Tickets
-3. Update Ticket Status
+3. Update model.Ticket Status
 4. Exit
 ```
 
 ---
 
-## 🔄 Ticket Lifecycle
+## 🔄 model.Ticket Lifecycle
 
 * Open
 * In Progress
