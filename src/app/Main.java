@@ -1,5 +1,8 @@
 package app;
 
+import dao.TicketDAO;
+import model.Ticket;
+
 import java.util.List;
 import java.util.Scanner;
 
@@ -12,9 +15,9 @@ public class Main {
 
         while (true) {
             System.out.println("\n--- Helpdesk System ---");
-            System.out.println("1. Create model.Ticket");
+            System.out.println("1. Create ticket");
             System.out.println("2. View Tickets");
-            System.out.println("3. Update model.Ticket Status");
+            System.out.println("3. Update Ticket Status");
             System.out.println("4. Exit");
 
             int choice = Integer.parseInt(sc.nextLine());
