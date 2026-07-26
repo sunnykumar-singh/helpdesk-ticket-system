@@ -27,6 +27,7 @@ public class TicketDAO {
             System.out.println("Ticket created successfully!");
 
         } catch (SQLException e) {
+            System.out.println("Error creating ticket: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -55,6 +56,7 @@ public class TicketDAO {
             }
 
         } catch (SQLException e) {
+            System.out.println("Error fetching tickets: " + e.getMessage());
             e.printStackTrace();
         }
 
@@ -78,6 +80,7 @@ public class TicketDAO {
             System.out.println("Status Updated!");
 
         } catch (SQLException e) {
+            System.out.println("Error updating ticket status: " + e.getMessage());
             e.printStackTrace();
         }
     }
