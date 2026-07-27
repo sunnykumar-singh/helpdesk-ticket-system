@@ -5,17 +5,17 @@ public class Ticket {
     private int id;
     private String title;
     private String description;
-    private String status;
+    private TicketStatus status;
 
     // Constructor for creating a NEW ticket
     public Ticket(String title, String description) {
         this.title = title;
         this.description = description;
-        this.status = "Open";
+        this.status = TicketStatus.OPEN;
     }
 
     // Constructor for creating a Ticket object from database data
-    public Ticket(int id, String title, String description, String status) {
+    public Ticket(int id, String title, String description, TicketStatus status) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -24,7 +24,7 @@ public class Ticket {
     public int getId() { return id; }
     public String getTitle() { return title; }
     public String getDescription() { return description; }
-    public String getStatus() { return status; }
+    public TicketStatus getStatus() { return status; }
 
     public void setTitle(String title) {
         this.title = title;
@@ -34,7 +34,7 @@ public class Ticket {
         this.description = description;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(TicketStatus status) {
         this.status = status;
     }
 

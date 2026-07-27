@@ -2,6 +2,7 @@ package dao;
 
 import database.DBConnection;
 import model.Ticket;
+import model.TicketStatus;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -20,7 +21,7 @@ public class TicketDAO {
 
             ps.setString(1, ticket.getTitle());
             ps.setString(2, ticket.getDescription());
-            ps.setString(3, ticket.getStatus());
+            ps.setString(3, ticket.getStatus().name());
 
             ps.executeUpdate();
 
@@ -49,7 +50,7 @@ public class TicketDAO {
                         rs.getInt("id"),
                         rs.getString("title"),
                         rs.getString("description"),
-                        rs.getString("status")
+                        TicketStatus.valueOf(rs.getString("status"))
                 );
 
                 tickets.add(ticket);
@@ -63,7 +64,7 @@ public class TicketDAO {
         return tickets;
     }
 
-    public void updateStatus(int id, String status) {
+    public void updateStatus(int id, TicketStatus status) {
 
         String query = "UPDATE tickets SET status=? WHERE id=?";
 
@@ -72,7 +73,7 @@ public class TicketDAO {
                 PreparedStatement ps = conn.prepareStatement(query)
         ) {
 
-            ps.setString(1, status);
+            ps.setString(1, status.name());
             ps.setInt(2, id);
 
             ps.executeUpdate();
