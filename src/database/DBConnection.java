@@ -9,10 +9,10 @@ public class DBConnection {
         Connection conn = null;
 
         try {
-            conn = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/helpdesk",
-                "root",
-                "your_password"
+            DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3306/helpdesk",
+                    "root",
+                    "sunny01"
             );
         } catch (Exception e) {
             e.printStackTrace();
