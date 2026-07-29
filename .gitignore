@@ -1,16 +1,27 @@
-# Java
+# Compiled Java files
 *.class
 
-# IDE
+# IntelliJ IDEA
 .idea/
 *.iml
+out/
+
+# VS Code
 .vscode/
 
 # Logs
 *.log
 
-# OS
+# Operating System files
 .DS_Store
+Thumbs.db
 
-# JARs
+# JAR files
 lib/*.jar
+
+# Build directories
+target/
+build/
+
+# Environment files
+.env
