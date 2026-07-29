@@ -8,7 +8,8 @@ public class Ticket {
     private TicketStatus status;
 
     // Constructor for creating a NEW ticket
-    public Ticket(String title, String description) {
+    public Ticket(int id, String title, String description) {
+        this.id = id;
         this.title = title;
         this.description = description;
         this.status = TicketStatus.OPEN;
@@ -21,10 +22,22 @@ public class Ticket {
         this.description = description;
         this.status = status;
     }
-    public int getId() { return id; }
-    public String getTitle() { return title; }
-    public String getDescription() { return description; }
-    public TicketStatus getStatus() { return status; }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public TicketStatus getStatus() {
+        return status;
+    }
 
     public void setTitle(String title) {
         this.title = title;
@@ -44,7 +57,7 @@ public class Ticket {
                 "id=" + id +
                 ", title='" + title + '\'' +
                 ", description='" + description + '\'' +
-                ", status='" + status + '\'' +
+                ", status=" + status +
                 '}';
     }
 }

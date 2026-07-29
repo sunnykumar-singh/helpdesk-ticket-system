@@ -9,11 +9,14 @@ public class DBConnection {
         Connection conn = null;
 
         try {
-            DriverManager.getConnection(
+            conn = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/helpdesk",
                     "root",
                     "sunny01"
             );
+
+//            System.out.println("Database Connected Successfully!");
+
         } catch (Exception e) {
             e.printStackTrace();
         }
